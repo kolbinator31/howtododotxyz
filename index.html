@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI How-To Guide | Top Google Trends</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #6e8efb, #a777e3);
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .answer-container {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-out;
+        }
+        .answer-container.expanded {
+            max-height: 500px;
+        }
+        .trending-up {
+            color: #10b981;
+        }
+        .trending-down {
+            color: #ef4444;
+        }
+        .trending-neutral {
+            color: #6b7280;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- Header -->
+    <header class="gradient-bg text-white shadow-lg">
+        <div class="container mx-auto px-4 py-6">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="flex items-center mb-4 md:mb-0">
+                    <i class="fas fa-robot text-3xl mr-3"></i>
+                    <h1 class="text-2xl md:text-3xl font-bold">AI How-To Guide</h1>
+                </div>
+                <div class="relative w-full md:w-64">
+                    <input type="text" placeholder="Search how-tos..." class="w-full py-2 px-4 rounded-full text-gray-800 focus:outline-none focus:ring-2 focus:ring-purple-500">
+                    <button class="absolute right-0 top-0 h-full px-4 text-gray-600 hover:text-purple-600">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+            </div>
+            <p class="mt-2 text-sm md:text-base opacity-90">Discover AI-powered answers to the most searched "how to" questions</p>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-8">
+        <div class="flex flex-col md:flex-row gap-6">
+            <!-- Sidebar -->
+            <aside class="w-full md:w-1/4 lg:w-1/5 bg-white p-4 rounded-lg shadow-md h-fit">
+                <h2 class="font-bold text-lg mb-4 text-gray-800 border-b pb-2">Categories</h2>
+                <ul class="space-y-2">
+                    <li><a href="#" class="block px-3 py-2 rounded hover:bg-purple-50 text-purple-700 font-medium"><i class="fas fa-laptop-code mr-2"></i>Technology</a></li>
+                    <li><a href="#" class="block px-3 py-2 rounded hover:bg-purple-50 text-gray-700"><i class="fas fa-home mr-2"></i>Home Improvement</a></li>
+                    <li><a href="#" class="block px-3 py-2 rounded hover:bg-purple-50 text-gray-700"><i class="fas fa-utensils mr-2"></i>Cooking</a></li>
+                    <li><a href="#" class="block px-3 py-2 rounded hover:bg-purple-50 text-gray-700"><i class="fas fa-heartbeat mr-2"></i>Health</a></li>
+                    <li><a href="#" class="block px-3 py-2 rounded hover:bg-purple-50 text-gray-700"><i class="fas fa-money-bill-wave mr-2"></i>Finance</a></li>
+                    <li><a href="#" class="block px-3 py-2 rounded hover:bg-purple-50 text-gray-700"><i class="fas fa-car mr-2"></i>Automotive</a></li>
+                </ul>
+                
+                <div class="mt-6">
+                    <h2 class="font-bold text-lg mb-4 text-gray-800 border-b pb-2">Trending Now</h2>
+                    <div class="space-y-3">
+                        <div class="flex items-center">
+                            <span class="bg-purple-100 text-purple-800 text-xs font-semibold px-2 py-1 rounded mr-2">1</span>
+                            <span class="text-sm">How to use ChatGPT</span>
+                        </div>
+                        <div class="flex items-center">
+                            <span class="bg-gray-100 text-gray-800 text-xs font-semibold px-2 py-1 rounded mr-2">2</span>
+                            <span class="text-sm">How to tie a tie</span>
+                        </div>
+                        <div class="flex items-center">
+                            <span class="bg-gray-100 text-gray-800 text-xs font-semibold px-2 py-1 rounded mr-2">3</span>
+                            <span class="text-sm">How to lose weight</span>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Content Area -->
+            <div class="w-full md:w-3/4 lg:w-4/5">
+                <div class="bg-white rounded-lg shadow-md p-6 mb-6">
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-4">
+                        <h2 class="text-2xl font-bold text-gray-800 mb-2 md:mb-0">Top 10 "How To" Questions</h2>
+                        <div class="flex items-center">
+                            <span class="text-sm text-gray-600 mr-2">Updated: Just now</span>
+                            <button class="bg-purple-600 hover:bg-purple-700 text-white px-3 py-1 rounded-full text-sm flex items-center">
+                                <i class="fas fa-sync-alt mr-1"></i> Refresh
+                            </button>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-4">Based on real-time Google Trends data with AI-generated step-by-step answers</p>
+                    
+                    <!-- Trending Chart Placeholder -->
+                    <div class="bg-gray-100 rounded-lg p-4 mb-6">
+                        <div class="flex justify-between items-center mb-2">
+                            <h3 class="font-medium text-gray-700">Search Trend This Week</h3>
+                            <div class="flex space-x-2">
+                                <span class="text-xs px-2 py-1 bg-purple-100 text-purple-800 rounded">Global</span>
+                                <span class="text-xs px-2 py-1 bg-gray-200 text-gray-800 rounded">Past 7 days</span>
+                            </div>
+                        </div>
+                        <div class="h-40 bg-white rounded p-2 flex items-end">
+                            <!-- This would be a chart in a real implementation -->
+                            <div class="flex-1 flex items-end space-x-1">
+                                <div class="w-full bg-purple-400 rounded-t" style="height: 30%"></div>
+                                <div class="w-full bg-purple-400 rounded-t" style="height: 50%"></div>
+                                <div class="w-full bg-purple-400 rounded-t" style="height: 70%"></div>
+                                <div class="w-full bg-purple-500 rounded-t" style="height: 90%"></div>
+                                <div class="w-full bg-purple-600 rounded-t" style="height: 100%"></div>
+                                <div class="w-full bg-purple-500 rounded-t" style="height: 80%"></div>
+                                <div class="w-full bg-purple-400 rounded-t" style="height: 60%"></div>
+                            </div>
+                        </div>
+                        <div class="flex justify-between text-xs text-gray-500 mt-1">
+                            <span>6 days ago</span>
+                            <span>Today</span>
+                        </div>
+                    </div>
+                    
+                    <!-- How-To List -->
+                    <div class="space-y-4">
+                        <!-- Item 1 -->
+                        <div class="bg-white border border-gray-200 rounded-lg overflow-hidden shadow-sm card-hover transition-all duration-300">
+                            <div class="p-5">
+                                <div class="flex justify-between items-start">
+                                    <div>
+                                        <div class="flex items-center mb-2">
+                                            <span class="bg-purple-600 text-white text-xs font-bold px-2 py-1 rounded-full mr-3">1</span>
+                                            <h3 class="text-xl font-semibold text-gray-800">How to use ChatGPT</h3>
+                                        </div>
+                                        <div class="flex items-center text-sm text-gray-500 ml-9 mb-3">
+                                            <span class="mr-3"><i class="fas fa-search mr-1"></i> 2.4M searches</span>
+                                            <span class="trending-up"><i class="fas fa-arrow-up mr-1"></i> 320% increase</span>
+                                        </div>
+                                    </div>
+                                    <button class="text-purple-600 hover:text-purple-800">
+                                        <i class="far fa-bookmark text-xl"></i>
+                                    </button>
+                                </div>
+                                
+                                <div class="answer-container" id="answer1">
+                                    <div class="ml-9 pl-4 border-l-2 border-purple-200">
+                                        <p class="text-gray-700 mb-4">ChatGPT is an AI language model that can assist with various tasks. Here's how to use it effectively:</p>
+                                        
+                                        <div class="space-y-3">
+                                            <div class="flex items-start">
+                                                <span class="bg-purple-100 text-purple-800 font-bold px-2 py-1 rounded-full text-sm mr-3 mt-1">1</span>
+                                                <div>
+                                                    <h4 class="font-medium text-gray-800">Access ChatGPT</h4>
+                                                    <p class="text-gray-600 text-sm">Go to chat.openai.com and create an account or log in if you already have one.</p>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="flex items-start">
+                                                <span class="bg-purple-100 text-purple-800 font-bold px-2 py-1 rounded-full text-sm mr-3 mt-1">2</span>
+                                                <div>
+                                                    <h4 class="font-medium text-gray-800">Start a conversation</h4>
+                                                    <p class="text-gray-600 text-sm">Type your question or prompt in the chat box. Be as specific as possible for better results.</p>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="flex items-start">
+                                                <span class="bg-purple-100 text-purple-800 font-bold px-2 py-1 rounded-full text-sm mr-3 mt-1">3</span>
+                                                <div>
+                                                    <h4 class="font-medium text-gray-800">Refine your prompts</h4>
+                                                    <p class="text-gray-600 text-sm">If the answer isn't perfect, try rephrasing or adding more context to your question.</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="mt-4 bg-blue-50 p-3 rounded-lg">
+                                            <h4 class="font-medium text-blue-800 flex items-center"><i class="fas fa-lightbulb mr-2"></i> Pro Tip</h4>
+                                            <p class="text-blue-700 text-sm mt-1">You can ask ChatGPT to write in different styles (professional, casual, etc.) or to explain concepts at different complexity levels by specifying in your prompt.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="mt-4 ml-9">
+                                    <button onclick="toggleAnswer('answer1')" class="text-purple-600 hover:text-purple-800 font-medium flex items-center text-sm">
+                                        <span>Show steps</span>
+                                        <i class="fas fa-chevron-down ml-2 text-xs"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Item 2 -->
+                        <div class="bg-white border border-gray-200 rounded-lg overflow-hidden shadow-sm card-hover transition-all duration-300">
+                            <div class="p-5">
+                                <div class="flex justify-between items-start">
+                                    <div>
+                                        <div class="flex items-center mb-2">
+                                            <span class="bg-blue-600 text-white text-xs font-bold px-2 py-1 rounded-full mr-3">2</span>
+                                            <h3 class="text-xl font-semibold text-gray-800">How to tie a tie</h3>
+                                        </div>
+                                        <div class="flex items-center text-sm text-gray-500 ml-9 mb-3">
+                                            <span class="mr-3"><i class="fas fa-search mr-1"></i> 1.8M searches</span>
+                                            <span class="trending-neutral"><i class="fas fa-minus mr-1"></i> steady</span>
+                                        </div>
+                                    </div>
+                                    <button class="text-gray-400 hover:text-blue-600">
+                                        <i class="far fa-bookmark text-xl"></i>
+                                    </button>
+                                </div>
+                                
+                                <div class="answer-container" id="answer2">
+                                    <div class="ml-9 pl-4 border-l-2 border-blue-200">
+                                        <p class="text-gray-700 mb-4">Tying a tie might seem complicated, but with practice it becomes easy. Here's the simplest method (Four-in-Hand knot):</p>
+                                        
+                                        <div class="space-y-3">
+                                            <div class="flex items-start">
+                                                <span class="bg-blue-100 text-blue-800 font-bold px-2 py-1 rounded-full text-sm mr-3 mt-1">1</span>
+                                                <div>
+                                                    <h4 class="font-medium text-gray-800">Position the tie</h4>
+                                                    <p class="text-gray-600 text-sm">Drape the tie around your neck with the wide end on your right, about 12 inches longer than the narrow end.</p>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="flex items-start">
+                                                <span class="bg-blue-100 text-blue-800 font-bold px-2 py-1 rounded-full text-sm mr-3 mt-1">2</span>
+                                                <div>
+                                                    <h4 class="font-medium text-gray-800">Cross the wide end</h4>
+                                                    <p class="text-gray-600 text-sm">Cross the wide end over the narrow end near your neck.</p>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="flex items-start">
+                                                <span class="bg-blue-100 text-blue-800 font-bold px-2 py-1 rounded-full text-sm mr-3 mt-1">3</span>
+                                                <div>
+                                                    <h4 class="font-medium text-gray-800">Loop around</h4>
+                                                    <p class="text-gray-600 text-sm">Bring the wide end up through the neck loop from underneath.</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="mt-4 bg-blue-50 p-3 rounded-lg">
+                                            <h4 class="font-medium text-blue-800 flex items-center"><i class="fas fa-lightbulb mr-2"></i> Pro Tip</h4>
+                                            <p class="text-blue-700 text-sm mt-1">The tip of the narrow end should reach your belt buckle when tied correctly. Adjust the length by moving the knot up or down before tightening.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="mt-4 ml-9">
+                                    <button onclick="toggleAnswer('answer2')" class="text-blue-600 hover:text-blue-800 font-medium flex items-center text-sm">
+                                        <span>Show steps</span>
+                                        <i class="fas fa-chevron-down ml-2 text-xs"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Item 3 -->
+                        <div class="bg-white border border-gray-200 rounded-lg overflow-hidden shadow-sm card-hover transition-all duration-300">
+                            <div class="p-5">
+                                <div class="flex justify-between items-start">
+                                    <div>
+                                        <div class="flex items-center mb-2">
+                                            <span class="bg-green-600 text-white text-xs font-bold px-2 py-1 rounded-full mr-3">3</span>
+                                            <h3 class="text-xl font-semibold text-gray-800">How to lose weight</h3>
+                                        </div>
+                                        <div class="flex items-center text-sm text-gray-500 ml-9 mb-3">
+                                            <span class="mr-3"><i class="fas fa-search mr-1"></i> 1.5M searches</span>
+                                            <span class="trending-up"><i class="fas fa-arrow-up mr-1"></i> 45% increase</span>
+                                        </div>
+                                    </div>
+                                    <button class="text-gray-400 hover:text-green-600">
+                                        <i class="far fa-bookmark text-xl"></i>
+                                    </button>
+                                </div>
+                                
+                                <div class="answer-container" id="answer3">
+                                    <div class="ml-9 pl-4 border-l-2 border-green-200">
+                                        <p class="text-gray-700 mb-4">Healthy weight loss involves sustainable lifestyle changes. Here's a science-backed approach:</p>
+                                        
+                                        <div class="space-y-3">
+                                            <div class="flex items-start">
+                                                <span class="bg-green-100 text-green-800 font-bold px-2 py-1 rounded-full text-sm mr-3 mt-1">1</span>
+                                                <div>
+                                                    <h4 class="font-medium text-gray-800">Calorie deficit</h4>
+                                                    <p class="text-gray-600 text-sm">Consume fewer calories than you burn. Aim for a 300-500 calorie daily deficit for steady weight loss.</p>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="flex items-start">
+                                                <span class="bg-green-100 text-green-800 font-bold px-2 py-1 rounded-full text-sm mr-3 mt-1">2</span>
+                                                <div>
+                                                    <h4 class="font-medium text-gray-800">Prioritize protein</h4>
+                                                    <p class="text-gray-600 text-sm">Eat 0.7-1g of protein per pound of body weight to preserve muscle mass while losing fat.</p>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="flex items-start">
+                                                <span class="bg-green-100 text-green-800 font-bold px-2 py-1 rounded-full text-sm mr-3 mt-1">3</span>
+                                                <div>
+                                                    <h4 class="font-medium text-gray-800">Strength training</h4>
+                                                    <p class="text-gray-600 text-sm">Incorporate resistance training 2-3 times per week to maintain metabolism-boosting muscle.</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="mt-4 bg-yellow-50 p-3 rounded-lg">
+                                            <h4 class="font-medium text-yellow-800 flex items-center"><i class="fas fa-exclamation-triangle mr-2"></i> Important</h4>
+                                            <p class="text-yellow-700 text-sm mt-1">Extreme calorie restriction can slow metabolism. Aim for 1-2 pounds of weight loss per week for sustainable results.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="mt-4 ml-9">
+                                    <button onclick="toggleAnswer('answer3')" class="text-green-600 hover:text-green-800 font-medium flex items-center text-sm">
+                                        <span>Show steps</span>
+                                        <i class="fas fa-chevron-down ml-2 text-xs"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Items 4-10 would follow the same pattern -->
+                        <!-- For brevity, I'm showing just the first 3 items -->
+                    </div>
+                    
+                    <div class="mt-6 text-center">
+                        <button class="bg-white border border-purple-600 text-purple-600 hover:bg-purple-50 px-4 py-2 rounded-full font-medium">
+                            Load More How-Tos
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Newsletter Signup -->
+                <div class="bg-gradient-to-r from-purple-500 to-blue-500 rounded-lg shadow-md p-6 text-white">
+                    <div class="flex flex-col md:flex-row justify-between items-center">
+                        <div class="mb-4 md:mb-0">
+                            <h3 class="text-xl font-bold mb-1">Get Weekly How-To Updates</h3>
+                            <p class="opacity-90">Receive the top trending "how to" questions with AI-generated answers straight to your inbox</p>
+                        </div>
+                        <div class="flex w-full md:w-auto">
+                            <input type="email" placeholder="Your email address" class="px-4 py-2 rounded-l-full w-full text-gray-800 focus:outline-none">
+                            <button class="bg-purple-800 hover:bg-purple-900 px-4 py-2 rounded-r-full font-medium">
+                                Subscribe
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-lg font-bold mb-4">AI How-To Guide</h3>
+                    <p class="text-gray-400 text-sm">Providing AI-powered answers to the world's most searched "how to" questions since 2023.</p>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Resources</h4>
+                    <ul class="space-y-2 text-gray-400 text-sm">
+                        <li><a href="#" class="hover:text-white">Blog</a></li>
+                        <li><a href="#" class="hover:text-white">Tutorials</a></li>
+                        <li><a href="#" class="hover:text-white">API</a></li>
+                        <li><a href="#" class="hover:text-white">Help Center</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Company</h4>
+                    <ul class="space-y-2 text-gray-400 text-sm">
+                        <li><a href="#" class="hover:text-white">About Us</a></li>
+                        <li><a href="#" class="hover:text-white">Careers</a></li>
+                        <li><a href="#" class="hover:text-white">Privacy Policy</a></li>
+                        <li><a href="#" class="hover:text-white">Terms of Service</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Connect</h4>
+                    <div class="flex space-x-4 mb-4">
+                        <a href="#" class="text-gray-400 hover:text-white text-xl"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white text-xl"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white text-xl"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white text-xl"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                    <p class="text-gray-400 text-sm">support@aihowtoguide.com</p>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-6 text-center text-gray-400 text-sm">
+                <p>© 2023 AI How-To Guide. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Toggle answer visibility
+        function toggleAnswer(id) {
+            const answer = document.getElementById(id);
+            const button = answer.previousElementSibling.querySelector('button');
+            
+            answer.classList.toggle('expanded');
+            
+            if (answer.classList.contains('expanded')) {
+                button.innerHTML = '<span>Hide steps</span><i class="fas fa-chevron-up ml-2 text-xs"></i>';
+            } else {
+                button.innerHTML = '<span>Show steps</span><i class="fas fa-chevron-down ml-2 text-xs"></i>';
+            }
+        }
+        
+        // Simulate loading data (in a real app, this would be an API call)
+        document.addEventListener('DOMContentLoaded', function() {
+            // This is where you would fetch real Google Trends data
+            console.log('Page loaded - ready to fetch trends data');
+            
+            // In a real implementation, you would:
+            // 1. Call Google Trends API (or your backend that calls it)
+            // 2. Process the data to get top "how to" questions
+            // 3. Generate AI answers for each question
+            // 4. Update the DOM with the results
+        });
+    </script>
+</body>
+</html>
